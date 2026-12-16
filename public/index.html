@@ -636,7 +636,6 @@ const CREW_NAMES=["Bhargava","Sahith","Manoj","Darshan"];
 const CREW_SIZE=CREW_NAMES.length;
 function resolvePayer(pid, logger){ if(!pid) return logger; if(S.people[pid]) return pid; if(String(pid).startsWith("name:")){ const n=pid.slice(5).toLowerCase(); const m=Object.values(S.people).find(q=>!isRemoved(q._id)&&String(q.nick||"").toLowerCase()===n); return m?m._id:pid; } return logger; }
 function payerOptions(){ const mem=members(); const ids=mem.map(m=>m._id); CREW_NAMES.forEach(n=>{ if(!mem.some(m=>String(m.nick||"").toLowerCase()===n.toLowerCase())) ids.push("name:"+n); }); return ids; }
-function allExpenses(){ const out=[]; Object.values(S.people).forEach(p=>{ if(isRemoved(p._id)) return; (p.expenses||[]).forEach(x=>out.push(Object.assign({},x,{by:p._id, payer:resolvePayer(x.paidBy,p._id)}))); }); return out.sort((a,b)=>b.at-a.at); }
 function votesFor(target){ const up=[],down=[]; Object.values(S.people).forEach(p=>{ if(isRemoved(p._id)) return; const v=p.votes&&p.votes[target]; if(v&&v.v===1) up.push(p._id); if(v&&v.v===-1) down.push(p._id); }); return {up,down}; }
 function reactsFor(target){ const m={}; Object.values(S.people).forEach(p=>{ if(isRemoved(p._id)) return; const r=p.reacts&&p.reacts[target]; if(r&&r.e){ (m[r.e]=m[r.e]||[]).push(p._id);} }); return m; }
 function pollWinner(pid){ const m=pollVotes("poll-"+pid); const a=Object.entries(m).map(([k,v])=>[k,v.length]).sort((x,y)=>y[1]-x[1]); return a.length&&a[0][1]>0&&(a.length<2||a[0][1]>a[1][1])?a[0][0]:null; }
@@ -967,7 +966,6 @@ function Home({go}){
   const polls=pend.filter(x=>x.kind==="poll"), posts=pend.filter(x=>x.kind==="post");
   const latest=allPosts().filter(p=>p.kind==="comment").sort((a,b)=>b.at-a.at).slice(0,3);
   const ev=feed().filter(e=>e.who!=="ai"&&!(e.who===s.me&&e.text==="joined the trip")).slice(0,4);
-  const each=pr.total/Math.max(CREW_SIZE,mem.length);
   const legs=v.days.map(driveStats); const km=legs.reduce((a,x)=>a+x.km,0), mins=legs.reduce((a,x)=>a+x.mins,0);
   const ist=new Date(Date.now()+5.5*36e5).toISOString(); const today=ist.slice(0,10), hhmm=ist.slice(11,16);
   const ti=v.days.findIndex(d=>d.date===today); const td=ti>=0?v.days[ti]:null;
@@ -983,7 +981,7 @@ function Home({go}){
         <button class="tile" onClick=${()=>go("itinerary")}><span class="t-l">Itinerary</span><span class="t-v">${v.days.length} days</span><span class="t-s">${Math.max(0,v.days.length-1)} nights</span></button>
         <button class="tile" onClick=${()=>{ go("explore"); set({exploreTab:"route"}); }}><span class="t-l">Route</span><span class="t-v num">${km} km</span><span class="t-s">${hm(mins)} driving</span></button>
         <button class="tile" onClick=${toBookings}><span class="t-l">Bookings</span><span class="t-v num">${booked}/${bks.length}</span><span class="t-s">booked</span></button>
-        <button class="tile" onClick=${()=>{ go("wallet"); set({walletTab:"money"}); }}><span class="t-l">Cost so far</span><span class="t-v num">${inr(each)}</span><span class="t-s">per person</span></button>
+        <button class="tile" onClick=${()=>go("crew")}><span class="t-l">Crew</span><span class="t-v num">${Math.max(CREW_SIZE,mem.length)}</span><span class="t-s">travellers</span></button>
       </div>
       ${waiting.length && s.mode==="live" ? html`<button class="card press" style="text-align:left" onClick=${()=>go("crew")}><b>${waiting.length} new suggestion${waiting.length>1?"s":""}</b><div class="small muted">${waiting.slice(0,2).map(p=>nameOf(p.by)+": "+clip(p.title,40)).join(" · ")}</div></button>`:null}
       ${polls.length||posts.length||todo.length?html`<div class="section-title"><h2>To do</h2><button class="link-btn" onClick=${toBookings}>All to book</button></div>
@@ -994,7 +992,7 @@ function Home({go}){
       <div class="card hlist" style="padding:0 0 0 20px">${train("outbound","Mon 21 Dec, 19:00","Bengaluru to Ernakulam Jn · train 12684")}${train("return-2","Tue 29 Dec, 16:10","Ernakulam Town to Palakkad, then on to Bengaluru · arrive 07:50 Wed")}</div>
       <div class="quick slim" style="margin-top:8px">
         <button onClick=${()=>canContribute()?openSheet("newpost",{}):go("crew")}>${ic(IC.plus)}Suggest</button>
-        <button onClick=${()=>canContribute()?openSheet("expense",{}):(go("wallet"),set({walletTab:"money"}))}>${ic(IC.wallet)}Log expense</button>
+        
         ${s.isOwner?html`<button onClick=${()=>openSheet("ask",{})}>${ic(IC.spark)}Ask</button>`:null}
       </div>
       ${latest.length?html`<div class="section-title"><h2>Latest talk</h2></div><div class="card list">${latest.map(c=>html`<div class="li" key=${c.id}><${Avatar} id=${c.by} size="sm"/><div class="grow small"><b>${nameOf(c.by)}</b> on ${labelFor(c.target)}<div class="muted">${clip(c.body,110)}</div></div></div>`)}</div>`:null}
@@ -1348,7 +1346,6 @@ function feed(){
   Object.values(S.people).forEach(p=>{ if(isRemoved(p._id)) return; const id=p._id;
     if(p.joinedAt) ev.push({at:p.joinedAt, who:id, text:"joined the trip"});
     (p.posts||[]).forEach(x=>{ if(x.kind==="suggestion") ev.push({at:x.at, who:id, text:"suggested “"+clip(x.title,60)+"”", open:["post",{id:x.id}]}); else if(x.kind==="comment") ev.push({at:x.at, who:id, text:(x.parent?"replied on ":"commented on ")+labelFor(x.target), quote:clip(x.body,90)}); });
-    (p.expenses||[]).forEach(x=>ev.push({at:x.at, who:id, text:"logged "+inr(x.amount)+" for "+clip(x.note||x.cat,40)+(x.paidBy&&resolvePayer(x.paidBy,id)!==id?", paid by "+nameOf(resolvePayer(x.paidBy,id)):"")}));
     Object.entries(p.polls||{}).forEach(([k,v])=>{ const poll=POLLS.find(q=>"poll-"+q.id===k); const o=poll&&poll.opts.find(z=>z.id===v.o); if(o) ev.push({at:v.at, who:id, text:"voted for "+o.label.split(":")[0]+" on “"+poll.q+"”"}); });
     Object.entries(p.votes||{}).forEach(([k,v])=>{ if(k.startsWith("prop-")) ev.push({at:v.at, who:id, text:(v.v===1?"supported ":"opposed ")+labelFor(k)}); });
   });
@@ -1396,18 +1393,12 @@ function JoinSheet({edit}){
 /* ====================================================================
    11. BUDGET
    ==================================================================== */
-function Donut({parts, size}){
-  const total=parts.reduce((a,p)=>a+p.v,0)||1; let acc=0; const r=52, c=2*Math.PI*r;
-  return html`<svg viewBox="0 0 132 132" style=${{width:size||132,height:size||132}} role="img" aria-label="Budget split"><circle cx="66" cy="66" r=${r} fill="none" stroke="var(--surface-2)" stroke-width="18"/>
-    ${parts.filter(p=>p.v>0).map(p=>{ const len=p.v/total*c; const el=html`<circle key=${p.label} cx="66" cy="66" r=${r} fill="none" stroke=${p.color} stroke-width="18" stroke-dasharray=${len+" "+(c-len)} stroke-dashoffset=${-acc} transform="rotate(-90 66 66)"/>`; acc+=len; return el; })}
-    <text x="66" y="62" text-anchor="middle" font-size="11" fill="var(--ink-3)">group</text><text x="66" y="79" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">${"₹"+Math.round(total/1000)+"k"}</text></svg>`;
-}
 function Wallet(){
   const s=useStore(); const tab=s.walletTab||"tickets";
   return html`<div class="wrap stack">
-    <div class="page-head"><div class="eyebrow">Tickets, bookings and money</div><h1>Wallet</h1></div>
-    <${Seg} value=${tab} onChange=${t=>set({walletTab:t})} opts=${[["tickets","Tickets"],["bookings","To book"],["money","Money"]]}/>
-    ${tab==="tickets"?html`<${Tickets}/>`:tab==="bookings"?html`<${Bookings}/>`:html`<div class="stack"><${BudgetOverview}/><div class="section-title"><h2>Expenses</h2></div><${Expenses}/></div>`}
+    <div class="page-head"><div class="eyebrow">Tickets and bookings</div><h1>Wallet</h1></div>
+    <${Seg} value=${tab} onChange=${t=>set({walletTab:t})} opts=${[["tickets","Tickets"],["bookings","To book"]]}/>
+    ${tab==="bookings"?html`<${Bookings}/>`:html`<${Tickets}/>`}
   </div>`;
 }
 function Tickets(){
@@ -1433,39 +1424,6 @@ function Pass({b}){
       ${p.note?html`<div class="small muted">${p.note}</div>`:null}
       ${p.pnr||p.bookingId?html`<div class="row between">${p.pnr?html`<a class="link-btn" href="https://www.indianrail.gov.in/enquiry/PNR/PnrEnquiry.html?locale=en" target="_blank" rel="noopener">Check PNR status ›</a>`:html`<span></span>`}<span class="tiny faint">${p.bookingId?"Booking "+p.bookingId:""}</span></div>`:null}
     </div></article>`;
-}
-function BudgetOverview(){
-  useStore(); const v=currentVersion(); const pr=projection(v); const mem=Math.max(CREW_SIZE,members().length);
-  const bud=S.meta&&S.meta.budget; const items=(bud&&bud.items)||[];
-  const ex=allExpenses(); const spent=ex.reduce((a,e)=>a+(e.amount||0),0);
-  return html`<div class="stack">
-    <div class="card stack" style="gap:10px"><div class="row between"><div><div class="eyebrow">Known costs</div><div class="num" style="font-family:var(--f-display);font-size:32px;font-weight:800">${inr(pr.total)}</div></div><div style="text-align:right"><div class="eyebrow">Each</div><div class="num" style="font-size:20px;font-weight:700">${inr(pr.total/mem)}</div></div></div>
-      <div class="small muted">Paid or agreed costs only. No estimates.</div>
-      </div>
-    <div class="card"><div class="eyebrow" style="margin-bottom:6px">What is counted</div><div class="list">${items.map(x=>html`<div class="li" key=${x.id}><div class="grow small"><b>${x.label}</b><div class="muted">${x.basis==="paid"?"Paid"+(x.by?" by "+x.by:"")+(x.when?" · "+x.when:""):"Approximate"} · ${Number.isInteger(x.amount/mem)?inr(x.amount/mem):"₹"+(x.amount/mem).toFixed(2)} each</div></div><div style="text-align:right"><b class="num">${inr(x.amount)}</b><div>${x.basis==="paid"?html`<span class="tag verified">Paid</span>`:html`<span class="tag est">Approx.</span>`}</div></div></div>`)}${items.length===0?html`<div class="small faint">Nothing counted yet.</div>`:null}</div></div>
-    <div class="footnote">Not counted yet: stays and the houseboat, food, activities, tolls and parking. They get added as they are booked or paid.</div>
-  </div>`;
-}
-function Expenses(){
-  const s=useStore(); const ex=allExpenses(); const mem=payerOptions().map(id=>({_id:id})); const total=ex.reduce((a,e)=>a+e.amount,0); const share=mem.length?total/mem.length:0;
-  const paid={}; mem.forEach(m=>paid[m._id]=0); ex.forEach(e=>{ if(e.payer in paid) paid[e.payer]+=e.amount; });
-  return html`<div class="stack">
-    ${canContribute()?html`<button class="btn primary block" onClick=${()=>openSheet("expense",{})}>${ic(IC.plus)} Log an expense</button>`:null}
-    ${total?html`<div class="card stack" style="gap:10px"><div class="row between"><b>Who paid what</b><span class="small muted num">${inr(total)} total · ${inr(share)} each</span></div>
-      ${mem.map(m=>{ const bal=paid[m._id]-share; return html`<div class="row" key=${m._id}><${Avatar} id=${m._id} size="sm"/><span class="grow small">${nameOf(m._id)}</span><span class="num small">${inr(paid[m._id])}</span><span class=${"pill num "+(Math.abs(bal)<1?"neutral":bal>0?"ok":"warn")} style="min-width:92px;justify-content:center">${Math.abs(bal)<1?"settled":bal>0?"gets "+inr(bal):"owes "+inr(-bal)}</span></div>`; })}
-      </div>`:null}
-    ${ex.length===0?html`<div class="footnote">Nothing logged yet. Log deposits and trip spending here to see who owes whom.</div>`:html`<div class="card list">${ex.map(e=>{ const c=BUDGET_CATS.find(x=>x.id===e.cat)||BUDGET_CATS[4]; return html`<div class="li" key=${e.id}><${Avatar} id=${e.payer} size="sm"/><div class="grow small"><b>${e.note||c.label}</b><div class="faint">${nameOf(e.payer)} paid${e.payer!==e.by?" (added by "+(e.by===s.me?"you":nameOf(e.by))+")":""} ·<span class="dot" style=${{background:c.color}}></span> ${c.label} · ${ago(e.at)}</div></div><div style="text-align:right"><b class="num">${inr(e.amount)}</b>${e.by===s.me?html`<div><button class="link-btn tiny" style="color:var(--bad);min-height:28px" onClick=${()=>mutateMe(d=>{ d.expenses=d.expenses.filter(x=>x.id!==e.id); })}>Delete</button></div>`:null}</div></div>`; })}</div>`}
-  </div>`;
-}
-function ExpenseSheet(){
-  const s=useStore(); const mem=payerOptions().map(id=>({_id:id})); const [who,setWho]=useState(s.me); const [amt,setAmt]=useState(""); const [cat,setCat]=useState("stays"); const [note,setNote]=useState(""); const [busy,setBusy]=useState(false);
-  const save=async e=>{ e.preventDefault(); const a=Number(amt); if(!a) return; setBusy(true); const ok=await mutateMe(d=>{ d.expenses.push({id:rid(), amount:Math.round(a), cat, note:clip(note.trim(),80), paidBy:who, at:Date.now()}); }); setBusy(false); if(ok!==false){ toast("Expense logged"); closeSheet(); } };
-  return html`<${Sheet} title="Log an expense" onClose=${closeSheet}><form class="stack" onSubmit=${save}>
-    <div><span class="lbl">Paid by</span><div class="chips">${mem.map(m=>html`<button type="button" key=${m._id} class=${"chip "+(who===m._id?"on":"")} onClick=${()=>setWho(m._id)}>${nameOf(m._id)}${m._id===s.me?" (me)":""}</button>`)}</div></div>
-    <div><label class="lbl" for="ex-amt">Amount paid, ₹</label><input id="ex-amt" class="field num" style="font-size:24px;font-weight:700" inputmode="numeric" pattern="[0-9]*" required value=${amt} onInput=${e=>setAmt(e.target.value.replace(/[^0-9]/g,""))}/></div>
-    <div><span class="lbl">Category</span><div class="chips">${BUDGET_CATS.map(c=>html`<button type="button" key=${c.id} class=${"chip "+(cat===c.id?"on":"")} onClick=${()=>setCat(c.id)}><span class="dot" style=${{background:c.color}}></span>${c.label}</button>`)}</div></div>
-    <div><label class="lbl" for="ex-note">What for</label><input id="ex-note" class="field" maxlength="80" placeholder="e.g. Houseboat deposit" value=${note} onInput=${e=>setNote(e.target.value)}/></div>
-    <button class="btn primary block" type="submit" disabled=${busy||!Number(amt)}>Save</button><div class="tiny faint">${who!==s.me?"Recorded as paid by "+nameOf(who)+", added by you. ":""}Split equally across the crew.</div></form><//>`;
 }
 const BK_STATUS=[["todo","To book","warn"],["enquired","Enquired","info"],["held","On hold","info"],["booked","Booked","ok"],["cancelled","Cancelled","neutral"]];
 function Bookings(){
@@ -1534,7 +1492,7 @@ function SheetHost(){
   switch(sh.type){
     case "dest": return html`<${DestSheet} ...${p}/>`; case "item": return html`<${ItemSheet} ...${p}/>`; case "versions": return html`<${VersionsSheet} ...${p}/>`;
     case "newpost": return canContribute()?html`<${NewPostSheet} ...${p}/>`:null; case "post": return html`<${PostSheet} ...${p}/>`;
-    case "expense": return canContribute()?html`<${ExpenseSheet}/>`:null; case "booking": return html`<${BookingSheet} ...${p}/>`;
+    case "booking": return html`<${BookingSheet} ...${p}/>`;
     case "join": return html`<${JoinSheet} ...${p}/>`; case "ask": return s.isOwner?html`<${AskSheet}/>`:null;
   } return null;
 }
