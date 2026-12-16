@@ -976,27 +976,12 @@ function Home({go}){
   return html`<div>
     <section class="hero wrap"><div class="hero-art"><${Scene} kind="hero"/><div class="shade"></div><div class="hero-date">22–29 December 2026</div><div class="hero-text"><h1>Kerala</h1></div></div></section>
     <div class="wrap stack" style="margin-top:30px">
-      ${td?html`<button class="card press stack" style="gap:6px;text-align:left" onClick=${()=>go("itinerary")}><div class="eyebrow" style="color:var(--accent)">Today · Day ${ti+1}</div><h2 style="font-size:24px">${td.title}</h2>${upNext.map(i=>html`<div class="small muted" key=${i.id}><span class="num" style="color:var(--ink)">${i.t}</span>  ${clip(i.text,70)}</div>`)}</button>`:null}
-      <div class="tiles">
-        <button class="tile" onClick=${()=>go("itinerary")}><span class="t-l">Itinerary</span><span class="t-v">${v.days.length} days</span><span class="t-s">${Math.max(0,v.days.length-1)} nights</span></button>
-        <button class="tile" onClick=${()=>{ go("explore"); set({exploreTab:"route"}); }}><span class="t-l">Route</span><span class="t-v num">${km} km</span><span class="t-s">${hm(mins)} driving</span></button>
-        <button class="tile" onClick=${toBookings}><span class="t-l">Bookings</span><span class="t-v num">${booked}/${bks.length}</span><span class="t-s">booked</span></button>
-        <button class="tile" onClick=${()=>go("crew")}><span class="t-l">Crew</span><span class="t-v num">${Math.max(CREW_SIZE,mem.length)}</span><span class="t-s">travellers</span></button>
-      </div>
-      ${waiting.length && s.mode==="live" ? html`<button class="card press" style="text-align:left" onClick=${()=>go("crew")}><b>${waiting.length} new suggestion${waiting.length>1?"s":""}</b><div class="small muted">${waiting.slice(0,2).map(p=>nameOf(p.by)+": "+clip(p.title,40)).join(" · ")}</div></button>`:null}
-      ${polls.length||posts.length||todo.length?html`<div class="section-title"><h2>To do</h2><button class="link-btn" onClick=${toBookings}>All to book</button></div>
-      <div class="card hlist" style="padding:0 0 0 20px">${polls.map(x=>html`<${PollRow} poll=${x.poll} key=${x.poll.id}/>`)}${posts.map(x=>html`<button class="hrow" key=${x.post.id} onClick=${()=>openSheet("post",{id:x.post.id})}><span class="ico o">${ic(IC.spark)}</span><span class="grow"><b>${clip(x.post.title,60)}</b><span class="sub">Waiting for the group</span></span>${ic(IC.chev)}</button>`)}${todo.slice(0,3).map(b=>html`<button class="hrow" key=${b._id} onClick=${()=>openSheet("booking",{id:b._id})}><span class="ck"></span><span class="grow"><b>${b.title}</b><span class="sub">${b.when||""}</span></span>${ic(IC.chev)}</button>`)}${todo.length>3?html`<button class="hrow" onClick=${toBookings}><span class="ck" style="border-style:dashed"></span><span class="grow"><b style="color:var(--accent)">${todo.length-3} more to book</b></span>${ic(IC.chev)}</button>`:null}</div>`:null}
-      <div class="section-title"><h2>Where you’ll stay</h2><button class="link-btn" onClick=${()=>go("itinerary")}>Day plan</button></div>
-      <div class="gallery">${stops.map(x=>{ const d=stopDest(x.name); return html`<button class="gcard" key=${x.name} onClick=${()=>d?openSheet("dest",{id:d.id}):go("itinerary")}><${Scene} kind=${/houseboat/i.test(x.name)?"houseboat":d?d.scene:"coast"}/><div class="gb"><b>${x.name}</b><span>${x.from===x.to?x.from+" Dec":x.from+"–"+x.to+" Dec"} · ${x.n} night${x.n>1?"s":""}</span></div></button>`; })}</div>
+      ${td?html`<button class="card press stack" style="gap:6px;text-align:left" onClick=${()=>go("plan")}><div class="eyebrow" style="color:var(--accent)">Today · Day ${ti+1}</div><h2 style="font-size:24px">${td.title}</h2>${upNext.map(i=>html`<div class="small muted" key=${i.id}><span class="num" style="color:var(--ink)">${i.t}</span>  ${clip(i.text,70)}</div>`)}</button>`:null}
+      ${!td?html`<button class="card press row between" onClick=${()=>go("plan")}><span><b>The plan</b><span class="small muted" style="display:block">${v.days.length} days · ${km} km · ${hm(mins)} driving</span></span>${ic(IC.chev)}</button>`:null}
+      ${todo.length?html`<div class="section-title"><h2>To book</h2><button class="link-btn" onClick=${toBookings}>All</button></div>
+      <div class="card hlist" style="padding:0 0 0 20px">${todo.slice(0,3).map(b=>html`<button class="hrow" key=${b._id} onClick=${()=>openSheet("booking",{id:b._id})}><span class="ck"></span><span class="grow"><b>${b.title}</b><span class="sub">${b.when||""}</span></span>${ic(IC.chev)}</button>`)}${todo.length>3?html`<button class="hrow" onClick=${toBookings}><span class="ck" style="border-style:dashed"></span><span class="grow"><b style="color:var(--accent)">${todo.length-3} more</b></span>${ic(IC.chev)}</button>`:null}</div>`:null}
       <div class="section-title"><h2>Trains</h2><button class="link-btn" onClick=${toTickets}>Tickets</button></div>
       <div class="card hlist" style="padding:0 0 0 20px">${train("outbound","Mon 21 Dec, 19:00","Bengaluru to Ernakulam Jn · train 12684")}${train("return-2","Tue 29 Dec, 16:10","Ernakulam Town to Palakkad, then on to Bengaluru · arrive 07:50 Wed")}</div>
-      <div class="quick slim" style="margin-top:8px">
-        <button onClick=${()=>canContribute()?openSheet("newpost",{}):go("crew")}>${ic(IC.plus)}Suggest</button>
-        
-        ${s.isOwner?html`<button onClick=${()=>openSheet("ask",{})}>${ic(IC.spark)}Ask</button>`:null}
-      </div>
-      ${latest.length?html`<div class="section-title"><h2>Latest talk</h2></div><div class="card list">${latest.map(c=>html`<div class="li" key=${c.id}><${Avatar} id=${c.by} size="sm"/><div class="grow small"><b>${nameOf(c.by)}</b> on ${labelFor(c.target)}<div class="muted">${clip(c.body,110)}</div></div></div>`)}</div>`:null}
-      ${ev.length?html`<div class="section-title"><h2>Activity</h2><button class="link-btn" onClick=${()=>{ go("crew"); set({crewTab:"activity"}); }}>All</button></div><${FeedList} items=${ev}/>`:null}
     </div></div>`;
 }
 function PollRow({poll}){
@@ -1019,12 +1004,16 @@ function PollCard({poll}){
 /* ====================================================================
    8. EXPLORE
    ==================================================================== */
-function Explore(){
-  const s=useStore(); const tab=s.exploreTab||"places"; const setTab=t=>set({exploreTab:t});
+function Plan(){
+  const s=useStore(); const tab=s.planTab||"days";
+  return html`<div class="wrap stack"><div class="page-head"><div class="eyebrow">22–29 Dec 2026</div><h1>The plan</h1></div>
+    <${Seg} value=${tab} onChange=${t=>set({planTab:t})} opts=${[["days","Days"],["places","Places"],["route","Route"]]}/>
+    ${tab==="days"?html`<${Itinerary} inner=${true}/>`:html`<${Explore} inner=${true} tab=${tab}/>`}</div>`;
+}
+function Explore({inner,tab}){
+  const s=useStore();
   const crewDest=allPosts().filter(p=>p.kind==="suggestion"&&p.cat==="destination");
-  return html`<div class="wrap stack">
-    <div class="page-head"><div class="eyebrow">Explore</div><h1>Where we go</h1></div>
-    <${Seg} value=${tab} onChange=${setTab} opts=${[["places","Places"],["route","Route"]]}/>
+  return html`<div class="stack">
     ${tab==="places" ? html`<div class="stack">
       <div class="section-title"><h2>Stops</h2>${canContribute()?html`<button class="link-btn" onClick=${()=>openSheet("newpost",{cat:"destination"})}>Suggest a place</button>`:html`<span class="small faint">8 days, one car</span>`}</div>
       <div class="card hlist" style="padding:0 0 0 20px">${DEST.map((d,k)=>html`<${DestRow} d=${d} k=${k} key=${d.id}/>`)}</div>
@@ -1145,14 +1134,13 @@ function Glance({days,onPick}){
   return html`<div class="card glance">${days.map(d=>{ const st=driveStats(d); const sub=(d.hl||[]).slice(0,2).join(" · ")||d.night||"";
     return html`<button class="gl" key=${d.key} onClick=${()=>onPick(d.key)}><span class="datebox sm"><b>${d.dd}</b><span>${d.dow}</span></span><span class="grow"><b>${d.glance||d.title}</b><span class="gl-sub">${sub}</span></span><span class="mini num">${st.mins?hm(st.mins):"Local"}</span></button>`; })}</div>`;
 }
-function Itinerary(){
+function Itinerary({inner}){
   const s=useStore(); const cur=currentVersion(); const [vid,setVid]=useState(null);
   const v=(vid && (s.itin[vid])) || cur; const isCur=v._id===cur._id; const pr=projection(v);
   const [open,setOpen]=useState("d1");
   const legs=v.days.map(driveStats); const km=legs.reduce((a,x)=>a+x.km,0), mins=legs.reduce((a,x)=>a+x.mins,0);
   const pick=key=>{ setOpen(key); setTimeout(()=>{ const el=document.getElementById("day-"+key); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); },60); };
-  return html`<div class="wrap stack">
-    <div class="page-head"><div class="eyebrow">22–29 Dec</div><h1>Itinerary</h1></div>
+  return html`<div class="stack">
     <div class="stats"><div class="stat"><b>${v.days.length}</b><span>days</span></div><div class="stat"><b>${Math.max(0,v.days.length-1)}</b><span>nights</span></div><div class="stat"><b class="num">${km||"–"}</b><span>km total</span></div><div class="stat"><b class="num">${mins?hm(mins).replace(" min","m").replace(" h ","h "):"–"}</b><span>driving time</span></div></div>
     <div class="row between small"><button class="link-btn row" style="gap:6px" onClick=${()=>openSheet("versions",{onPick:setVid})}>${ic(IC.history)}${v._id==="draft"?"Working draft":v.unsaved?"Research baseline":"Version "+v.n} · history</button>${v._id==="draft"?html`<span class="pill warn">Not stored yet</span>`:v.status==="approved"?html`<span class="pill ok">Stable</span>`:html`<span class="pill warn">Draft</span>`}${!isCur?html`<span class="pill neutral">Older version</span>`:null}</div>
     <div class="section-title"><h2>At a glance</h2></div>
@@ -1482,8 +1470,8 @@ function AskSheet(){
 /* ====================================================================
    13. SHELL
    ==================================================================== */
-const TABS=[["home","Home","home"],["itinerary","Itinerary","itin"],["explore","Explore","explore"],["wallet","Wallet","budget"],["crew","Crew","crew"]];
-const tabFromHash=()=>{ let t=(location.hash||"").slice(1); if(t==="budget") t="wallet"; return TABS.some(x=>x[0]===t)?t:"home"; };
+const TABS=[["home","Today","home"],["plan","Plan","itin"],["wallet","Tickets","budget"]];
+const tabFromHash=()=>{ let t=(location.hash||"").slice(1); if(t==="budget") t="wallet"; if(t==="itinerary"||t==="explore") t="plan"; if(t==="crew") t="home"; return TABS.some(x=>x[0]===t)?t:"home"; };
 function SheetHost(){
   const s=useStore(); const sh=s.sheet;
   const needJoin = s.mode==="live" && s.loaded.people && !s.people[s.me] && s.canWrite!==false;
@@ -1513,7 +1501,7 @@ function App(){
   return html`<div class="app">
     ${tab!=="home"?html`<${Banner}/>`:null}
     <${SendBar} go=${go}/>
-    <main key=${tab} class="view">${tab==="home"?html`<${Home} go=${go}/>`:tab==="explore"?html`<${Explore}/>`:tab==="itinerary"?html`<${Itinerary}/>`:tab==="crew"?html`<${Crew}/>`:html`<${Wallet}/>`}</main>
+    <main key=${tab} class="view">${tab==="home"?html`<${Home} go=${go}/>`:tab==="plan"?html`<${Plan}/>`:html`<${Wallet}/>`}</main>
     
     <nav class="nav" aria-label="Main"><div class="nav-in">${TABS.map(([k,l,icn])=>html`<button key=${k} class=${"navbtn "+(tab===k?"on":"")} aria-current=${tab===k?"page":null} onClick=${()=>go(k)}><span class="ic">${ic(IC[icn])}</span>${l}${k==="crew"&&badge?html`<span class="badge">${badge}</span>`:null}</button>`)}</div></nav>
     <${SheetHost}/>

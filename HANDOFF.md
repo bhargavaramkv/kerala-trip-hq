@@ -16,3 +16,5 @@ Read this first, then README.md and PLANNER.md.
 - Bhargava's two suggestions (stays shortlist, must-visits) were acted on from a screenshot but are still unsent from his phone; once sent and merged, reply to them per PLANNER.md.
 - A scheduled "process crew input" task was refused by the permission check; the owner must allow `mcp__claude-code-remote__create_trigger` first.
 - Ask the owner whether to mask PNRs/booking IDs on the public site.
+
+- 16 Dec redesign (owner's call): app is single-user. Nav is Today / Plan / Tickets. Plan merges Days, Places and Route. Crew tab, Board and the cluttered Home sections are removed from the UI. Home shows only today or the plan summary, To book (top 3) and Trains.
