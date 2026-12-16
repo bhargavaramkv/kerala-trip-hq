@@ -977,7 +977,7 @@ function Home({go}){
     <section class="hero wrap"><div class="hero-art"><${Scene} kind="hero"/><div class="shade"></div><div class="hero-date">22–29 December 2026</div><div class="hero-text"><h1>Kerala</h1></div></div></section>
     <div class="wrap stack" style="margin-top:30px">
       ${td?html`<button class="card press stack" style="gap:6px;text-align:left" onClick=${()=>go("plan")}><div class="eyebrow" style="color:var(--accent)">Today · Day ${ti+1}</div><h2 style="font-size:24px">${td.title}</h2>${upNext.map(i=>html`<div class="small muted" key=${i.id}><span class="num" style="color:var(--ink)">${i.t}</span>  ${clip(i.text,70)}</div>`)}</button>`:null}
-      ${!td?html`<button class="card press row between" onClick=${()=>go("plan")}><span><b>The plan</b><span class="small muted" style="display:block">${v.days.length} days · ${km} km · ${hm(mins)} driving</span></span>${ic(IC.chev)}</button>`:null}
+      ${!td?html`<button class="card press row between" style="text-align:left" onClick=${()=>go("plan")}><span><b>The plan</b><span class="small muted" style="display:block">${v.days.length} days · ${km} km · ${hm(mins)} driving</span></span>${ic(IC.chev)}</button>`:null}
       ${todo.length?html`<div class="section-title"><h2>To book</h2><button class="link-btn" onClick=${toBookings}>All</button></div>
       <div class="card hlist" style="padding:0 0 0 20px">${todo.slice(0,3).map(b=>html`<button class="hrow" key=${b._id} onClick=${()=>openSheet("booking",{id:b._id})}><span class="ck"></span><span class="grow"><b>${b.title}</b><span class="sub">${b.when||""}</span></span>${ic(IC.chev)}</button>`)}${todo.length>3?html`<button class="hrow" onClick=${toBookings}><span class="ck" style="border-style:dashed"></span><span class="grow"><b style="color:var(--accent)">${todo.length-3} more</b></span>${ic(IC.chev)}</button>`:null}</div>`:null}
       <div class="section-title"><h2>Trains</h2><button class="link-btn" onClick=${toTickets}>Tickets</button></div>
@@ -1384,7 +1384,7 @@ function JoinSheet({edit}){
 function Wallet(){
   const s=useStore(); const tab=s.walletTab||"tickets";
   return html`<div class="wrap stack">
-    <div class="page-head"><div class="eyebrow">Tickets and bookings</div><h1>Wallet</h1></div>
+    <div class="page-head"><div class="eyebrow">Tickets and bookings</div><h1>Tickets</h1></div>
     <${Seg} value=${tab} onChange=${t=>set({walletTab:t})} opts=${[["tickets","Tickets"],["bookings","To book"]]}/>
     ${tab==="bookings"?html`<${Bookings}/>`:html`<${Tickets}/>`}
   </div>`;

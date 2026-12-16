@@ -18,3 +18,5 @@ Read this first, then README.md and PLANNER.md.
 - Ask the owner whether to mask PNRs/booking IDs on the public site.
 
 - 16 Dec redesign (owner's call): app is single-user. Nav is Today / Plan / Tickets. Plan merges Days, Places and Route. Crew tab, Board and the cluttered Home sections are removed from the UI. Home shows only today or the plan summary, To book (top 3) and Trains.
+
+- 16 Dec: the app now lives in the Claude artifact (claude.ai/artifact/DYYhH9cQRAFQkcJe6ASk9y). Rebuild it with `node scripts/build-artifact.mjs out.html` and publish that file. The GitHub Pages site is closed: the workflow now deploys a one-line closed page. Fully unpublishing needs Settings > Pages > Unpublish site (the owner's GitHub login; not possible from the agent sandbox).
