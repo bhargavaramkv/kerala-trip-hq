@@ -1158,7 +1158,6 @@ function Itinerary({inner}){
   const pick=key=>{ setOpen(key); setTimeout(()=>{ const el=document.getElementById("day-"+key); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); },60); };
   return html`<div class="stack">
     <div class="stats"><div class="stat"><b>${v.days.length}</b><span>days</span></div><div class="stat"><b>${Math.max(0,v.days.length-1)}</b><span>nights</span></div><div class="stat"><b class="num">${km||"–"}</b><span>km total</span></div><div class="stat"><b class="num">${mins?hm(mins).replace(" min","m").replace(" h ","h "):"–"}</b><span>driving time</span></div></div>
-    <div class="row between small"><button class="link-btn row" style="gap:6px" onClick=${()=>openSheet("versions",{onPick:setVid})}>${ic(IC.history)}${v._id==="draft"?"Working draft":v.unsaved?"Research baseline":"Version "+v.n} · history</button>${v._id==="draft"?html`<span class="pill warn">Not stored yet</span>`:v.status==="approved"?html`<span class="pill ok">Stable</span>`:html`<span class="pill warn">Draft</span>`}${!isCur?html`<span class="pill neutral">Older version</span>`:null}</div>
     <div class="section-title"><h2>At a glance</h2></div>
     <${Glance} days=${v.days} onPick=${pick}/>
     ${!isCur?html`<button class="btn" onClick=${()=>setVid(null)}>Back to the current version</button>`:null}
