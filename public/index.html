@@ -110,7 +110,8 @@ h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.1;letter-spacing:-.
 .hero-art .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.34) 0%,rgba(0,0,0,0) 38%,rgba(0,0,0,0) 48%,rgba(0,0,0,.62) 100%)}
 .hero-text{position:absolute;left:0;right:0;bottom:0;padding:0 22px 22px;color:#fff;text-align:left}
 .hero-date{position:absolute;left:22px;top:20px;font-size:15px;font-weight:600;color:#fff;letter-spacing:-.01em;text-shadow:0 1px 10px rgba(0,0,0,.45)}
-.hero-text h1{font-size:68px;line-height:1;font-weight:700;letter-spacing:-.045em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero-text .kicker{display:block;font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:#FFE9B0!important;opacity:1!important;text-shadow:0 1px 3px rgba(0,0,0,.65),0 0 14px rgba(0,0,0,.5);margin-bottom:6px}
+.hero-text h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-size:84px;line-height:.95;font-weight:400;font-style:italic;letter-spacing:-.02em;color:#FFF3D6;text-shadow:0 2px 18px rgba(0,0,0,.4);padding-bottom:16px;background:no-repeat left bottom/150px 10px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='10' viewBox='0 0 150 10'%3E%3Cpath d='M2 5 Q12 -1 22 5 T42 5 T62 5 T82 5 T102 5 T122 5 T142 5' fill='none' stroke='%23F6D58E' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
 .gallery{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;margin-inline:-20px;padding:2px 20px 4px;scrollbar-width:none}
 .gallery::-webkit-scrollbar{display:none}
 .gcard{flex:none;width:210px;scroll-snap-align:start;border:0;padding:0;border-radius:var(--r);overflow:hidden;background:var(--surface);text-align:left;cursor:pointer;font:inherit;color:inherit}
@@ -974,7 +975,7 @@ function Home({go}){
   const toBookings=()=>{ go("wallet"); set({walletTab:"bookings"}); }; const toTickets=()=>{ go("wallet"); set({walletTab:"tickets"}); };
   const train=(id,when,what)=>{ const b=s.bookings[id]; const rac=b&&b.pass?(b.pass.passengers||[]).filter(x=>x.status!=="CNF").length:0; const ok=!b||b.status==="booked"; return html`<button class="hrow" onClick=${toTickets}><span class="ico">${ic(IC.train)}</span><span class="grow"><b>${when}</b><span class="sub">${what}</span></span><span class=${"pill "+(ok&&!rac?"ok":"warn")}>${!ok?"To book":rac?rac+" RAC":"Booked"}</span></button>`; };
   return html`<div>
-    <section class="hero wrap"><div class="hero-art"><${Scene} kind="hero"/><div class="shade"></div><div class="hero-date">22–29 December 2026</div><div class="hero-text"><h1>Kerala</h1></div></div></section>
+    <section class="hero wrap"><div class="hero-art"><${Scene} kind="hero"/><div class="shade"></div><div class="hero-date">22–29 December 2026</div><div class="hero-text"><span class="kicker">God’s own country</span><h1>Kerala</h1></div></div></section>
     <div class="wrap stack" style="margin-top:30px">
       ${td?html`<button class="card press stack" style="gap:6px;text-align:left" onClick=${()=>go("plan")}><div class="eyebrow" style="color:var(--accent)">Today · Day ${ti+1}</div><h2 style="font-size:24px">${td.title}</h2>${upNext.map(i=>html`<div class="small muted" key=${i.id}><span class="num" style="color:var(--ink)">${i.t}</span>  ${clip(i.text,70)}</div>`)}</button>`:null}
       ${!td?html`<button class="card press row between" style="text-align:left" onClick=${()=>go("plan")}><span><b>The plan</b><span class="small muted" style="display:block">${v.days.length} days · ${km} km · ${hm(mins)} driving</span></span>${ic(IC.chev)}</button>`:null}
