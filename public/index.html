@@ -959,27 +959,48 @@ function Banner(){
    ==================================================================== */
 const stopDest=n=>DEST.find(d=>/houseboat/i.test(n)?d.id==="alleppey":n.toLowerCase().startsWith(d.name.toLowerCase().slice(0,6)));
 let homeEntered=false;
+const NIGHT_STAY={"2026-12-22":"houseboat","2026-12-23":"stay-varkala","2026-12-24":"stay-varkala-2","2026-12-25":"stay-kovalam","2026-12-26":"stay-thekkady","2026-12-27":"stay-munnar","2026-12-28":"stay-kochi"};
 function Home({go}){
-  const s=useStore(); const v=currentVersion(); const pr=projection(v); const mem=members();
-  const bks=Object.values(s.bookings).filter(b=>b.status!=="cancelled"); const booked=bks.filter(b=>b.status==="booked").length;
-  const todo=bks.filter(b=>b.status!=="booked").sort((a,b)=>(a.order||99)-(b.order||99));
-  const pend=pendingDecisions(); const waiting=awaitingReview();
-  const polls=pend.filter(x=>x.kind==="poll"), posts=pend.filter(x=>x.kind==="post");
-  const latest=allPosts().filter(p=>p.kind==="comment").sort((a,b)=>b.at-a.at).slice(0,3);
-  const ev=feed().filter(e=>e.who!=="ai"&&!(e.who===s.me&&e.text==="joined the trip")).slice(0,4);
+  const s=useStore(); const v=currentVersion();
+  let nowMs=Date.now(); try{ const q=new URLSearchParams(location.search).get("now"); if(q){ const t=Date.parse(q+"+05:30"); if(!isNaN(t)) nowMs=t; } }catch(e){}
+  const ist=new Date(nowMs+5.5*36e5).toISOString(); const today=ist.slice(0,10), hhmm=ist.slice(11,16);
   const legs=v.days.map(driveStats); const km=legs.reduce((a,x)=>a+x.km,0), mins=legs.reduce((a,x)=>a+x.mins,0);
-  const ist=new Date(Date.now()+5.5*36e5).toISOString(); const today=ist.slice(0,10), hhmm=ist.slice(11,16);
+  const pass=k=>{ const b=s.bookings[k]; return b&&b.pass?html`<${Pass} b=${Object.assign({_k:k},b)} key=${k}/>`:null; };
   const ti=v.days.findIndex(d=>d.date===today); const td=ti>=0?v.days[ti]:null;
-  const upNext=td?SLOTS.filter(([sl])=>sl!=="optional").flatMap(([sl])=>td.slots[sl]||[]).filter(i=>!i.t||i.t>=hhmm).slice(0,3):[];
-  const stops=[]; v.days.forEach(d=>{ const n=d.night||d.base; if(!n||/train/i.test(n)) return; const last=stops[stops.length-1]; if(last&&last.name===n){ last.to=d.dd; last.n++; } else stops.push({name:n,from:d.dd,to:d.dd,n:1}); });
-  const toBookings=()=>{ go("wallet"); set({walletTab:"bookings"}); }; const toTickets=()=>{ go("wallet"); set({walletTab:"tickets"}); };
-  const train=(id,when,what)=>{ const b=s.bookings[id]; const rac=b&&b.pass?(b.pass.passengers||[]).filter(x=>x.status!=="CNF").length:0; const ok=!b||b.status==="booked"; return html`<button class="hrow" onClick=${toTickets}><span class="ico">${ic(IC.train)}</span><span class="grow"><b>${when}</b><span class="sub">${what}</span></span><span class=${"pill "+(ok&&!rac?"ok":"warn")}>${!ok?"To book":rac?rac+" RAC":"Booked"}</span></button>`; };
+  const days0=Math.ceil((Date.parse("2026-12-21T00:00:00+05:30")-Date.parse(today+"T00:00:00+05:30"))/864e5);
+  const mk=(...rows)=>rows.filter(Boolean);
+  let body=[];
+  const link=(title,sub,onClick)=>html`<button class="card press row between" style="text-align:left" onClick=${onClick}><span><b>${title}</b><span class="small muted" style="display:block">${sub}</span></span>${ic(IC.chev)}</button>`;
+  if(today<"2026-12-21"){
+    body=mk(html`<div class="card stack" style="gap:4px"><div class="eyebrow" style="color:var(--accent)">${days0===1?"Tomorrow":days0+" days to go"}</div><h2 style="font-size:26px">${days0===1?"Travel day tomorrow":"Kerala starts Mon 21 Dec"}</h2><div class="small muted">Train 12684 from Bengaluru at 19:00</div></div>`,
+      days0<=1?pass("outbound"):null, days0<=1?pass("outbound-2"):null,
+      days0>1?link("Your tickets","Trains and stays",()=>go("wallet")):null,
+      link("The plan",v.days.length+" days · "+km+" km · "+hm(mins)+" driving",()=>go("plan")));
+  } else if(today==="2026-12-21"){
+    const first=hhmm<"22:37"?["outbound","outbound-2"]:["outbound-2","outbound"];
+    body=mk(html`<div class="card stack" style="gap:4px"><div class="eyebrow" style="color:var(--accent)">Travel day</div><h2 style="font-size:26px">Train to Ernakulam</h2><div class="small muted">Leaves SMVT Bengaluru 19:00 · arrives Ernakulam Jn 06:00 tomorrow</div></div>`, pass(first[0]), pass(first[1]),
+      link("Tomorrow, Day 1",(v.days[0]&&v.days[0].title)||"",()=>go("plan")));
+  } else if(td && today<="2026-12-29"){
+    const up=SLOTS.filter(([sl])=>sl!=="optional").flatMap(([sl])=>td.slots[sl]||[]).filter(i=>i.t&&i.t>=hhmm);
+    const shown=up.slice(0,4); const st=driveStats(td);
+    const stayKey=NIGHT_STAY[today]; const sb=stayKey&&s.bookings[stayKey]; const stayOk=sb&&(sb.status==="booked"||sb.ref||sb.when==="Awaiting host");
+    const early=today==="2026-12-22"&&hhmm<"09:00"; const ret=today==="2026-12-29";
+    const retPasses=ret?(hhmm<"19:12"?["return","return-2"]:["return-2"]):[];
+    body=mk(html`<div class="card stack" style="gap:8px"><div class="eyebrow" style="color:var(--accent)">Day ${ti+1} · ${td.dow} ${td.dd} Dec</div><h2 style="font-size:24px">${td.title}</h2>
+        ${shown.length?html`<div class="stack" style="gap:6px">${shown.map(i=>html`<div class="small" key=${i.id}><span class="num" style="font-weight:700">${i.t}</span>  ${clip(i.text,80)}</div>`)}</div>`:html`<div class="small muted">Nothing more planned today.</div>`}
+        ${st.mins?html`<div class="tiny faint">Driving today: ${st.km} km · ${hm(st.mins)}</div>`:null}</div>`,
+      early?pass("outbound-2"):null,
+      ...retPasses.map(pass),
+      ret&&hhmm<"13:00"?html`<div class="card small"><b>Return the car at Ernakulam by 13:00</b></div>`:null,
+      stayKey?html`<button class="hrow card" style="padding-left:20px" onClick=${()=>go("wallet")}><span class="grow"><b>Tonight</b><span class="sub">${stayOk?sb.title.replace(/,.*$/,""):"Not booked yet"}${stayOk&&sb.brief?" · "+sb.brief.replace(/^[^·]*· /,""):""}</span></span>${ic(IC.chev)}</button>`:null);
+  } else if(today==="2026-12-30" && hhmm<"09:00"){
+    body=mk(html`<div class="card stack" style="gap:4px"><div class="eyebrow" style="color:var(--accent)">Last stretch</div><h2 style="font-size:26px">Home today</h2><div class="small muted">Arrives Yesvantpur, Bengaluru 07:50</div></div>`, pass("return-2"));
+  } else {
+    body=mk(html`<div class="card stack" style="gap:4px"><h2 style="font-size:24px">Trip done</h2><div class="small muted">Hope it was a good one.</div></div>`, link("The plan","Look back",()=>go("plan")));
+  }
   return html`<div>
     <section class="hero wrap"><div class="hero-art"><${Scene} kind="hero"/><div class="shade"></div><div class="hero-date">22–29 December 2026</div><div class="hero-text"><span class="kicker">God’s own country</span><h1>Kerala</h1></div></div></section>
-    <div class="wrap stack" style="margin-top:30px">
-      ${td?html`<button class="card press stack" style="gap:6px;text-align:left" onClick=${()=>go("plan")}><div class="eyebrow" style="color:var(--accent)">Today · Day ${ti+1}</div><h2 style="font-size:24px">${td.title}</h2>${upNext.map(i=>html`<div class="small muted" key=${i.id}><span class="num" style="color:var(--ink)">${i.t}</span>  ${clip(i.text,70)}</div>`)}</button>`:null}
-      ${!td?html`<button class="card press row between" style="text-align:left" onClick=${()=>go("plan")}><span><b>The plan</b><span class="small muted" style="display:block">${v.days.length} days · ${km} km · ${hm(mins)} driving</span></span>${ic(IC.chev)}</button>`:null}
-    </div></div>`;
+    <div class="wrap stack" style="margin-top:30px">${body}</div></div>`;
 }
 function PollRow({poll}){
   useStore(); const [open,setOpen]=useState(false);
