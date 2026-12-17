@@ -1525,6 +1525,15 @@ function App(){
     ${s.sheet?null:html`<${Toasts}/>`}
   </div>`;
 }
+/* Show every clock time as am/pm. Data and comparisons stay 24-hour; only the text on screen is rewritten. */
+(function(){
+  const RE=/(?<![\d:.])([01]?\d|2[0-3]):([0-5]\d)(?![\d:])(?!\s?[AaPp]\.?[Mm])/g;
+  const f=(m,h,mi)=>{ h=+h; const ap=h>=12?"pm":"am"; const h12=h%12===0?12:h%12; return h12+":"+mi+" "+ap; };
+  let busy=false, queued=false;
+  function walk(root){ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const t=n.parentNode&&n.parentNode.nodeName; return t==="SCRIPT"||t==="STYLE"||t==="TEXTAREA"||t==="INPUT"?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT; }}); const list=[]; while(w.nextNode()) list.push(w.currentNode); list.forEach(n=>{ const v=n.nodeValue; RE.lastIndex=0; if(RE.test(v)){ RE.lastIndex=0; n.nodeValue=v.replace(RE,f); } }); }
+  function run(){ queued=false; if(busy) return; busy=true; try{ const a=document.getElementById("app"); if(a) walk(a); }catch(e){} busy=false; }
+  new MutationObserver(()=>{ if(busy||queued) return; queued=true; requestAnimationFrame(run); }).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+})();
 render(html`<${App}/>`, document.getElementById("app"));
 boot().catch(()=>set({mode:"offline"}));
 })();
