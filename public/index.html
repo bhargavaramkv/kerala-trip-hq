@@ -1157,7 +1157,7 @@ function Itinerary({inner}){
   const legs=v.days.map(driveStats); const km=legs.reduce((a,x)=>a+x.km,0), mins=legs.reduce((a,x)=>a+x.mins,0);
   const pick=key=>{ setOpen(key); setTimeout(()=>{ const el=document.getElementById("day-"+key); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); },60); };
   return html`<div class="stack">
-    <div class="stats"><div class="stat"><b>${v.days.length}</b><span>days</span></div><div class="stat"><b>${Math.max(0,v.days.length-1)}</b><span>nights</span></div><div class="stat"><b class="num">${km||"–"}</b><span>km total</span></div><div class="stat"><b class="num">${mins?hm(mins).replace(" min","m").replace(" h ","h "):"–"}</b><span>driving time</span></div></div>
+    
     <div class="section-title"><h2>At a glance</h2></div>
     <${Glance} days=${v.days} onPick=${pick}/>
     ${!isCur?html`<button class="btn" onClick=${()=>setVid(null)}>Back to the current version</button>`:null}
@@ -1408,7 +1408,7 @@ function Tickets(){
   const stays=Object.entries(s.bookings).filter(([k,b])=>(/^stay-/.test(k)||k==="houseboat")&&b.status!=="cancelled").map(([k,b])=>Object.assign({_k:k},b)).sort((a,b)=>(a.night||"")>(b.night||"")?1:-1);
   return html`<div class="stack">
     ${passes.length?passes.map(b=>html`<${Pass} b=${b} key=${b._k}/>`):html`<div class="card small muted">No tickets yet.</div>`}
-    ${[["Confirmed stays",x=>x.status==="booked"],["Pending stays",x=>x.status!=="booked"&&x.when==="Awaiting host"],["Stays to book",x=>x.status!=="booked"&&x.when!=="Awaiting host"]].map(([h,f])=>{ const L=stays.filter(f); return L.length?html`<div key=${h}><div class="section-title"><h2>${h}</h2></div><div class="card hlist" style="padding:0 0 0 20px;margin-top:8px">${L.map(b=>html`<button class="hrow" key=${b._k} onClick=${()=>openSheet("booking",{id:b._k})}><span class="grow"><b>${b.title}</b><span class="sub">${b.brief||b.when||""}</span></span>${ic(IC.chev)}</button>`)}</div></div>`:null; })}
+    ${stays.length?html`<div class="section-title"><h2>Stays</h2></div><div class="card hlist" style="padding:0 0 0 16px;margin-top:8px">${stays.map(b=>{ const st=b.status==="booked"?["Booked","ok"]:b.when==="Awaiting host"?["Pending","warn"]:["Not booked","neutral"]; const dt=b.night?new Date(b.night+"T00:00:00Z"):null; const ds=dt?dt.getUTCDate()+" "+dt.toLocaleString("en-GB",{month:"short",timeZone:"UTC"}):""; return html`<button class="hrow" key=${b._k} onClick=${()=>openSheet("booking",{id:b._k})}><span class="num small" style="width:60px;flex:none;font-weight:700;color:var(--ink-3);white-space:nowrap">${ds}</span><span class="grow"><b>${b.title}</b></span><span class=${"pill "+st[1]}>${st[0]}</span></button>`; })}</div>`:null}
     <div class="footnote">Ticket details are as booked; check the live PNR status before you travel.</div>
   </div>`;
 }
