@@ -2009,7 +2009,7 @@
  "bookings": {
   "outbound": {
    "title": "Train 12684, Bengaluru → Salem, 21 Dec (ticket 1 of 2)",
-   "detail": "Ernakulam SF Express, sleeper. SMVT Bengaluru 19:00 Mon 21 Dec → Salem Jn 22:37 the same night. Bengaluru to Ernakulam is booked as two tickets: this one, then ticket 2 from Salem to Ernakulam Jn (arrives about 06:00 Tue 22 Dec). Paid by Sahith (₹2,170 on 10 Nov for four, both tickets together), split four ways.",
+   "detail": "Ernakulam SF Express, sleeper. SMVT Bengaluru 19:00 Mon 21 Dec → Salem Jn 22:37 the same night. Bengaluru to Ernakulam is booked as two tickets: this one, then ticket 2 from Salem to Ernakulam Jn (arrives about 06:00 Tue 22 Dec). Paid by Sahith (₹2,170 on 10 Nov for four), split four ways.",
    "when": "Done",
    "status": "booked",
    "amount": 2170,
@@ -2411,17 +2411,17 @@
   },
   "outbound-2": {
    "title": "Train 12684, Salem → Ernakulam, 21–22 Dec (ticket 2 of 2)",
-   "detail": "Same train, continuing from Salem Jn to Ernakulam Jn, arriving about 06:00 Tue 22 Dec. PNR and berths not added yet: send the ticket 2 screenshot.",
+   "detail": "Same train, continuing from Salem Jn 22:40 Mon 21 Dec to Ernakulam Jn 06:00 Tue 22 Dec. Booked as a second ticket after ticket 1 (Bengaluru to Salem).",
    "when": "Done",
    "status": "booked",
    "amount": 0,
    "priceType": "verified",
-   "ref": "",
+   "ref": "PNR 7002294973",
    "contact": "",
    "cancel": "",
    "link": "",
    "order": 1.5,
-   "updatedAt": 1797536623902,
+   "updatedAt": 1797536811475,
    "updatedBy": "ai",
    "pass": {
     "type": "train",
@@ -2432,7 +2432,7 @@
      "code": "SA",
      "name": "Salem Jn",
      "date": "Mon 21 Dec",
-     "time": "late evening"
+     "time": "22:40"
     },
     "to": {
      "code": "ERS",
@@ -2440,11 +2440,27 @@
      "date": "Tue 22 Dec",
      "time": "06:00"
     },
-    "duration": "",
-    "pnr": "",
-    "bookingId": "VD480576874",
-    "passengers": [],
-    "note": "Ticket 2 of 2. PNR and berths to add."
+    "duration": "7 h 20 min",
+    "pnr": "7002294973",
+    "bookingId": "VD412355714",
+    "passengers": [
+     {
+      "name": "Sahith Reddy",
+      "berth": "S7-69 · Middle",
+      "status": "CNF"
+     },
+     {
+      "name": "Bhargav",
+      "berth": "S7-68 · Lower",
+      "status": "CNF"
+     },
+     {
+      "name": "Manoj",
+      "berth": "S7-66 · Middle",
+      "status": "CNF"
+     }
+    ],
+    "note": "Ticket 2 of 2."
    }
   }
  },
@@ -2499,7 +2515,7 @@
    "at": 1794837241072
   }
  },
- "updated": 1797536623902,
+ "updated": 1797536811475,
  "inputLog": [
   {
    "at": 1794710979003,
