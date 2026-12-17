@@ -2058,7 +2058,7 @@
       "status": "CNF"
      }
     ],
-    "note": "Ticket 1 of 2: you stay on the same train through Salem. Chart was not prepared when this was captured. Only three travellers are on this ticket; the fourth seat is not shown."
+    "note": "Ticket 1 of 2, same train onward to Ernakulam."
    }
   },
   "return": {
@@ -2117,7 +2117,7 @@
       "status": "CNF"
      }
     ],
-    "note": "Leaves from Ernakulam Town, not the Junction. Then about 2 h 45 min at Palakkad before the next train."
+    "note": "Leaves from Ernakulam Town, not the Junction."
    }
   },
   "car": {
@@ -2250,7 +2250,7 @@
    ]
   },
   "stay-varkala": {
-   "title": "Varkala Breeze Resort, 23–24 Dec (1 night)",
+   "title": "Varkala Breeze Resort",
    "detail": "Deluxe Family Room for four adults. Check-in after 13:00 on 23 Dec, check-out before 10:00 on 24 Dec. Near Kairali Junction, Mundayil Road, Varkala. Paid ₹2,571 by Sahith via MakeMyTrip.",
    "when": "Done",
    "status": "booked",
@@ -2262,7 +2262,8 @@
    "link": "",
    "order": 6,
    "updatedAt": 1797536348445,
-   "updatedBy": "ai"
+   "updatedBy": "ai",
+   "brief": "23–24 Dec · check-in after 13:00"
   },
   "periyar": {
    "title": "Periyar Lake boat, about 07:30 on 27 Dec",
@@ -2335,11 +2336,11 @@
       "status": "RAC"
      }
     ],
-    "note": "Ticket is from Quilandi (19:00) with the boarding point moved to Palakkad Jn. RAC 1 and 2 share a berth unless they clear when the chart is made, about 4 h before departure. Chart not prepared yet."
+    "note": ""
    }
   },
   "stay-kochi": {
-   "title": "V-host, Cochin, 28–29 Dec (1 night)",
+   "title": "V-host, Cochin",
    "detail": "2 rooms for four adults: 1 budget single room and 1 king room. Check-in 12:00 on Mon 28 Dec, check-out 11:00 on Tue 29 Dec. Booked under Sahith. The property is listed as Cochin, so check its distance from Fort Kochi and the 13:00 car return at Ernakulam.",
    "when": "Done",
    "status": "booked",
@@ -2351,7 +2352,8 @@
    "link": "",
    "order": 7,
    "updatedAt": 1797536348445,
-   "updatedBy": "ai"
+   "updatedBy": "ai",
+   "brief": "28–29 Dec · check-in from 12:00"
   },
   "stay-kovalam": {
    "title": "Kovalam, 25 Dec (1 night)",
@@ -2392,7 +2394,7 @@
    ]
   },
   "stay-varkala-2": {
-   "title": "Violin Homestay Cozy Coastal Retreat, 24–25 Dec (1 night)",
+   "title": "Violin Homestay, Varkala",
    "detail": "Entire homestay in Varkala, 1 double bed, 1 mattress, 1 single bed, for four adults, all inclusive. Check-in after 12:00 on 24 Dec, check-out before 11:00 on 25 Dec. Host: Sanjidh. Primary guest: Darshan. Host confirmation was still awaited: message the host if it is not confirmed.",
    "when": "Awaiting host",
    "status": "todo",
@@ -2404,7 +2406,8 @@
    "link": "",
    "order": 6.5,
    "updatedAt": 1797536348445,
-   "updatedBy": "ai"
+   "updatedBy": "ai",
+   "brief": "24–25 Dec · host to confirm"
   },
   "outbound-2": {
    "title": "Train 12684, Salem → Ernakulam, 21–22 Dec (ticket 2 of 2)",
@@ -2441,7 +2444,7 @@
     "pnr": "",
     "bookingId": "VD480576874",
     "passengers": [],
-    "note": "Ticket 2 of 2. PNR and berths not added yet."
+    "note": "Ticket 2 of 2. PNR and berths to add."
    }
   }
  },
