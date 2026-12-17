@@ -270,8 +270,8 @@ details.fold>.fold-body{padding:0 20px 18px}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(249,249,249,.84);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);box-shadow:0 -.5px 0 rgba(0,0,0,.18);padding-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-theme="dark"] .nav{background:rgba(22,22,23,.84);box-shadow:0 -.5px 0 rgba(255,255,255,.12)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .nav{background:rgba(22,22,23,.84);box-shadow:0 -.5px 0 rgba(255,255,255,.12)}}
-.nav-in{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);height:var(--nav-h)}
-.navbtn{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;font-weight:500;color:var(--ink-4);cursor:pointer;position:relative;letter-spacing:.01em}
+.nav-in{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);height:var(--nav-h)}
+.navbtn{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:600;color:var(--ink-4);cursor:pointer;position:relative;letter-spacing:.01em}
 .navbtn svg{width:25px;height:25px;stroke-width:1.6}
 @supports not (backdrop-filter:blur(1px)){.nav{background:var(--surface)}}
 .navbtn .ic{display:grid;place-items:center;width:44px;height:28px}
@@ -978,8 +978,6 @@ function Home({go}){
     <div class="wrap stack" style="margin-top:30px">
       ${td?html`<button class="card press stack" style="gap:6px;text-align:left" onClick=${()=>go("plan")}><div class="eyebrow" style="color:var(--accent)">Today · Day ${ti+1}</div><h2 style="font-size:24px">${td.title}</h2>${upNext.map(i=>html`<div class="small muted" key=${i.id}><span class="num" style="color:var(--ink)">${i.t}</span>  ${clip(i.text,70)}</div>`)}</button>`:null}
       ${!td?html`<button class="card press row between" style="text-align:left" onClick=${()=>go("plan")}><span><b>The plan</b><span class="small muted" style="display:block">${v.days.length} days · ${km} km · ${hm(mins)} driving</span></span>${ic(IC.chev)}</button>`:null}
-      <div class="section-title"><h2>Trains</h2><button class="link-btn" onClick=${toTickets}>Tickets</button></div>
-      <div class="card hlist" style="padding:0 0 0 20px">${train("outbound","Mon 21 Dec, 19:00","Bengaluru to Ernakulam Jn · train 12684")}${train("return-2","Tue 29 Dec, 16:10","Ernakulam Town to Palakkad, then on to Bengaluru · arrive 07:50 Wed")}</div>
     </div></div>`;
 }
 function PollRow({poll}){
