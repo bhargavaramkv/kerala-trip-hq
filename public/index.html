@@ -1405,10 +1405,10 @@ function Wallet(){
 }
 function Tickets(){
   const s=useStore(); const passes=Object.entries(s.bookings).filter(([k,b])=>b.pass&&b.status!=="cancelled").map(([k,b])=>Object.assign({_k:k},b)).sort((a,b)=>(a.order||99)-(b.order||99));
-  const stays=Object.entries(s.bookings).filter(([k,b])=>!b.pass&&/^stay-/.test(k)&&b.status!=="cancelled"&&(b.ref||b.status==="booked"||b.when==="Awaiting host")).map(([k,b])=>Object.assign({_k:k},b)).sort((a,b)=>(a.order||99)-(b.order||99));
+  const stays=Object.entries(s.bookings).filter(([k,b])=>(/^stay-/.test(k)||k==="houseboat")&&b.status!=="cancelled").map(([k,b])=>Object.assign({_k:k},b)).sort((a,b)=>(a.night||"")>(b.night||"")?1:-1);
   return html`<div class="stack">
     ${passes.length?passes.map(b=>html`<${Pass} b=${b} key=${b._k}/>`):html`<div class="card small muted">No tickets yet.</div>`}
-    ${stays.length?html`<div class="section-title"><h2>Stays</h2></div><div class="card hlist" style="padding:0 0 0 20px">${stays.map(b=>html`<button class="hrow" key=${b._k} onClick=${()=>openSheet("booking",{id:b._k})}><span class="grow"><b>${b.title}</b><span class="sub">${b.brief||b.when||""}</span></span>${ic(IC.chev)}</button>`)}</div>`:null}
+    ${[["Confirmed stays",x=>x.status==="booked"],["Pending stays",x=>x.status!=="booked"&&x.when==="Awaiting host"],["Stays to book",x=>x.status!=="booked"&&x.when!=="Awaiting host"]].map(([h,f])=>{ const L=stays.filter(f); return L.length?html`<div key=${h}><div class="section-title"><h2>${h}</h2></div><div class="card hlist" style="padding:0 0 0 20px;margin-top:8px">${L.map(b=>html`<button class="hrow" key=${b._k} onClick=${()=>openSheet("booking",{id:b._k})}><span class="grow"><b>${b.title}</b><span class="sub">${b.brief||b.when||""}</span></span>${ic(IC.chev)}</button>`)}</div></div>`:null; })}
     <div class="footnote">Ticket details are as booked; check the live PNR status before you travel.</div>
   </div>`;
 }

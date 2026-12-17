@@ -2136,7 +2136,7 @@
    "updatedBy": "ai"
   },
   "stay-munnar": {
-   "title": "Munnar, 27 Dec (1 night)",
+   "title": "Munnar",
    "detail": "Two double rooms or a family room for four, 1 night. Arrive by 12:30 after the Periyar boat. Eravikulam is on the morning of 28 Dec",
    "when": "This week",
    "status": "todo",
@@ -2171,10 +2171,12 @@
      "price": "Check live rate",
      "url": "https://m.booking.com/hotel/in/munnar-minds-homestay.html"
     }
-   ]
+   ],
+   "night": "2026-12-27",
+   "brief": "27 Dec"
   },
   "stay-thekkady": {
-   "title": "Thekkady (Kumily), 26 Dec",
+   "title": "Thekkady (Kumily)",
    "detail": "Two doubles or a family room, 1 night. The drive from Kovalam is about 6 h 20 min, so arrive by 15:00. Ask about any compulsory Christmas gala dinner. Leave for the Periyar boat on 27 Dec at 06:50",
    "when": "This week",
    "status": "todo",
@@ -2209,10 +2211,12 @@
      "price": "Check live rate",
      "url": "https://wanderlog.com/place/details/10794443/able-homestay"
     }
-   ]
+   ],
+   "night": "2026-12-26",
+   "brief": "26 Dec"
   },
   "houseboat": {
-   "title": "Alleppey 2-bedroom houseboat, night of 22 Dec",
+   "title": "Alleppey houseboat",
    "detail": "Licensed (KBOA or KTDC) 2-bedroom AC boat for four, meals included. Night of 22 Dec, so not Christmas peak. Noon check-in; agree the boarding time and where the car can park overnight. Insist on photos of the actual boat and a 2-bedroom quote",
    "when": "This week",
    "status": "todo",
@@ -2247,7 +2251,9 @@
      "price": "",
      "url": ""
     }
-   ]
+   ],
+   "night": "2026-12-22",
+   "brief": "22 Dec"
   },
   "stay-varkala": {
    "title": "Varkala Breeze Resort",
@@ -2263,7 +2269,8 @@
    "order": 6,
    "updatedAt": 1797536348445,
    "updatedBy": "ai",
-   "brief": "23–24 Dec · check-in after 13:00"
+   "brief": "23–24 Dec · check-in after 13:00",
+   "night": "2026-12-23"
   },
   "periyar": {
    "title": "Periyar Lake boat, about 07:30 on 27 Dec",
@@ -2353,10 +2360,11 @@
    "order": 7,
    "updatedAt": 1797536348445,
    "updatedBy": "ai",
-   "brief": "28–29 Dec · check-in from 12:00"
+   "brief": "28–29 Dec · check-in from 12:00",
+   "night": "2026-12-28"
   },
   "stay-kovalam": {
-   "title": "Kovalam, 25 Dec (1 night)",
+   "title": "Kovalam",
    "detail": "Two double rooms or a family room, 1 night on Christmas Day. Book early, as beach stays fill up on 25 Dec. Ratings below are Booking.com snapshots without dates; confirm live",
    "when": "This week",
    "status": "todo",
@@ -2391,7 +2399,9 @@
      "price": "Check live rate",
      "url": "https://www.easemytrip.com/hotels/hotel-sumangali-388335/"
     }
-   ]
+   ],
+   "night": "2026-12-25",
+   "brief": "25 Dec"
   },
   "stay-varkala-2": {
    "title": "Violin Homestay, Varkala",
@@ -2407,7 +2417,8 @@
    "order": 6.5,
    "updatedAt": 1797536348445,
    "updatedBy": "ai",
-   "brief": "24–25 Dec · host to confirm"
+   "brief": "24–25 Dec · host to confirm",
+   "night": "2026-12-24"
   },
   "outbound-2": {
    "title": "Train 12684, Salem → Ernakulam, 21–22 Dec (ticket 2 of 2)",
