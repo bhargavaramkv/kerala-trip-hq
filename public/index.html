@@ -621,7 +621,7 @@ function mutateMe(fn){
   }).catch(e=>{ toast(dbErr(e)); return false; });
   return wq;
 }
-const canContribute = () => S.mode==="live" && S.canWrite!==false && !!S.people[S.me] && !isRemoved(S.me);
+const canContribute = () => false && S.mode==="live" && S.canWrite!==false && !!S.people[S.me] && !isRemoved(S.me);
 const isRemoved = id => S.roster[id] && S.roster[id].status==="removed";
 
 /* --- derived data --- */
@@ -920,6 +920,7 @@ function Sheet({title, onClose, children, nodrag}){
   return html`<dialog class=${"sheet-bg"+(s.sheetClosing?" closing":"")} ref=${bg} aria-label=${title} onClick=${e=>{ if(e.target===e.currentTarget) onClose(); }}><div class="sheet" ref=${el}><div class="sheet-head" onPointerDown=${down} onPointerMove=${move} onPointerUp=${up} onPointerCancel=${up}><span class="grab"></span><h2>${title}</h2><button class="icon-btn" onClick=${onClose} aria-label="Close">${ic(IC.x)}</button></div><div class="sheet-body">${children}</div></div><${Toasts}/></dialog>`;
 }
 function VoteBar({target, compact}){
+  return null; /* single-user trip app: no votes */
   const s=useStore(); const v=votesFor(target); const mine=s.people[s.me]&&s.people[s.me].votes&&s.people[s.me].votes[target];
   const r=reactsFor(target); const myR=s.people[s.me]&&s.people[s.me].reacts&&s.people[s.me].reacts[target];
   const can=canContribute(); const nc=commentsOn(target).length;
@@ -931,6 +932,7 @@ function VoteBar({target, compact}){
   </div>`;
 }
 function Thread({target}){
+  return null; /* single-user trip app: no comment threads */
   const s=useStore(); const [text,setText]=useState(""); const [reply,setReply]=useState(null); const [busy,setBusy]=useState(false);
   const all=commentsOn(target).sort((a,b)=>a.at-b.at); const roots=all.filter(c=>!c.parent);
   const send=async()=>{ const t=text.trim(); if(!t) return; setBusy(true); const ok=await addPost({kind:"comment", target, parent:reply?reply.id:null, body:clip(t,1200)}); setBusy(false); if(ok!==false){ setText(""); setReply(null);} };
