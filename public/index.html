@@ -315,12 +315,12 @@ table.t th,table.t td{text-align:left;padding:10px 8px;border-top:.5px solid var
 table.t th{font-size:13px;color:var(--ink-3);font-weight:600;border-top:0}
 .map>svg{width:100%;height:auto;display:block}
 .card.map{padding:0;overflow:hidden}
-.route{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:7 6;animation:dash 1.6s linear infinite}
+.route{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;}
 @keyframes dash{to{stroke-dashoffset:-26}}
 .lmap{position:relative;z-index:0;isolation:isolate;height:360px;background:var(--map-sea)}
 .lmap.sm{height:230px}
 .lmap .leaflet-container,.lmap.leaflet-container{font:inherit;background:var(--map-sea)}
-.lroute{stroke-dasharray:10 8;animation:ldash 1.2s linear infinite}
+.lroute{}
 @keyframes ldash{to{stroke-dashoffset:-36}}
 @media (prefers-reduced-motion: reduce){.lroute{animation:none}}
 .ltip{background:var(--surface);color:var(--ink);border:0;border-radius:8px;box-shadow:0 1px 6px rgba(0,0,0,.18);padding:2px 8px;font-size:12px;font-weight:600;letter-spacing:-.01em}
@@ -367,8 +367,6 @@ table.t th{font-size:13px;color:var(--ink-3);font-weight:600;border-top:0}
 
 <div id="app"><div class="boot">Loading Kerala Trip HQ…</div></div>
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="shim.js"></script>
 <script src="vendor/preact.umd.js"></script>
 <script src="vendor/hooks.umd.js"></script>
@@ -1045,7 +1043,7 @@ function RouteView(){
   useStore(); const v=currentVersion();
   const st=v.days.map(driveStats); const kmTotal=st.reduce((a,x)=>a+x.km,0), minTotal=st.reduce((a,x)=>a+x.mins,0), longest=Math.max(...st.map(x=>x.mins));
   return html`<div class="stack">
-    <div class="card map"><${RealMap}/><div class="maplegend"><span><i></i>Outbound, 22–28 Dec</span><span><i class="b"></i>Drive home, 29 Dec</span></div></div>
+    <div class="card map"><${RealMap}/><div class="maplegend"><span><i></i>Drive route</span><span>Dot: night of December</span></div></div>
     <div class="card stack" style="gap:10px"><div class="kv num"><dt>Distance</dt><dd>${kmTotal} km by road</dd><dt>Driving</dt><dd>${hm(minTotal)} over 8 days</dd><dt>Longest day</dt><dd>${hm(longest)}</dd></div>
       <div class="small muted">Hills first, then down the coast and straight back up NH66. No leg doubles back.</div></div>
     <div class="section-title"><h2>Timing that matters</h2></div>
@@ -1067,32 +1065,30 @@ function loadRoutes(){ if(!routesP) routesP=fetch("data/routes.json",{cache:"no-
 const MAP_NAMES={ekm:"Ernakulam",fortkochi:"Fort Kochi",mattancherry:"Mattancherry",kothamangalam:"Kothamangalam",cheeyappara:"Cheeyappara falls",munnar:"Munnar",eravikulam:"Eravikulam",mattupetty:"Mattupetty",echo:"Echo Point",pooppara:"Pooppara",kumily:"Thekkady",spice:"Spice plantation",boatlanding:"Periyar boat landing",kottayam:"Kottayam",alleppey:"Alleppey",kollam:"Kollam",varkala:"Varkala",napier:"Thiruvananthapuram",kovalam:"Kovalam",temple:"Padmanabhaswamy",shangu:"Shanghumugham",veli:"Veli",topstation:"Top Station",kappil:"Kappil"};
 const MAP_DIR={ekm:"left",alleppey:"left",varkala:"left",napier:"left",kollam:"left",fortkochi:"left",mattancherry:"left"};
 function isDark(){ const t=document.documentElement.dataset.theme; return t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches); }
+const RM={lat0:10.3,lat1:8.28,lng0:75.25,lng1:78.0,w:340};
+RM.h=(RM.lat0-RM.lat1)/((RM.lng1-RM.lng0)*.987)*RM.w;
+const rx=lng=>(lng-RM.lng0)/(RM.lng1-RM.lng0)*RM.w, ry=lat=>(RM.lat0-lat)/(RM.lat0-RM.lat1)*RM.h;
+const RM_COAST=[[10.28,76.1],[10.0,76.2],[9.95,76.235],[9.7,76.29],[9.5,76.32],[9.3,76.4],[9.0,76.52],[8.75,76.7],[8.55,76.86],[8.4,76.96],[8.28,77.04]];
+const RM_STOPS=[["alleppey","Alleppey","22","l"],["varkala","Varkala","23–24","l"],["kovalam","Kovalam","25","l"],["kumily","Thekkady","26","r"],["munnar","Munnar","27","r"],["fortkochi","Kochi","28–29","l"]];
 function RealMap({day}){
-  const el=useRef(null); const LF=window.L&&window.L.map?window.L:null; const [fallback,setFallback]=useState(!LF); const [sat,setSat]=useState(false);
-  useEffect(()=>{ if(!LF){ setFallback(true); return; } let map=null, dead=false;
-    loadRoutes().then(R=>{ if(dead||!el.current) return; if(!R||!R.days){ setFallback(true); return; }
-      const keys=Object.keys(R.days); const focus=day==null?null:keys[day]; if(day!=null&&!focus){ setFallback(true); return; }
-      const cs=getComputedStyle(document.documentElement); const cOut=cs.getPropertyValue("--map-route").trim()||"#B0502A", cBack=cs.getPropertyValue("--map-back").trim()||"#1E6A7B", cDot=cs.getPropertyValue("--map-dot").trim()||"#1D5A3E";
-      map=LF.map(el.current,{zoomControl:false,scrollWheelZoom:false,dragging:!LF.Browser.mobile,tap:false,zoomSnap:.25,attributionControl:true});
-      map.attributionControl.setPrefix(false);
-      const esri="https://server.arcgisonline.com/ArcGIS/rest/services/";
-      if(sat){ LF.tileLayer(esri+"World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,attribution:"Imagery © Esri, Maxar, Earthstar Geographics"}).addTo(map); LF.tileLayer(esri+"Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:18}).addTo(map); }
-      else LF.tileLayer(esri+"World_Topo_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,attribution:"Map © Esri, HERE, Garmin, OpenStreetMap contributors"}).addTo(map);
-      let fit=[];
-      keys.forEach((k,i)=>{ const d=R.days[k]; const back=i===keys.length-1; const lit=!focus||k===focus;
-        if(lit&&!back) LF.polyline(d.line,{color:cOut,weight:focus?7:6,opacity:.22,lineCap:"round",interactive:false}).addTo(map);
-        LF.polyline(d.line,{color:back?cBack:cOut,weight:lit?(back?3.5:4):2.5,opacity:lit?1:.22,dashArray:back?"1 7":null,lineCap:"round",className:lit&&!back?"lroute":"",interactive:false}).addTo(map);
-        if(lit) fit=fit.concat(d.line); });
-      const P=R.points; const stops=focus?[...new Set(R.days[focus].stops)]:["ekm","munnar","kumily","alleppey","varkala","napier","kovalam"];
-      const ends=focus?new Set([R.days[focus].stops[0],R.days[focus].stops[R.days[focus].stops.length-1]]):new Set(stops);
-      stops.forEach(k=>{ const big=ends.has(k); const m=LF.circleMarker(P[k],{radius:big?6:4,color:"#fff",weight:2,fillColor:big?cDot:cOut,fillOpacity:1}).addTo(map);
-        const dir=focus?"top":(MAP_DIR[k]||"right"); m.bindTooltip(MAP_NAMES[k]||k,{permanent:big,direction:dir,offset:dir==="top"?[0,-6]:[dir==="left"?-8:8,0],className:"ltip"}); });
-      map.fitBounds(LF.latLngBounds(fit),focus?{paddingTopLeft:[40,44],paddingBottomRight:[40,24]}:{paddingTopLeft:[28,62],paddingBottomRight:[28,40]});
-    });
-    return ()=>{ dead=true; if(map) map.remove(); };
-  },[day,sat]);
-  if(fallback) return html`<${RouteMap} day=${day}/>`;
-  return html`<div style="position:relative"><div class=${"lmap"+(day==null?"":" sm")} ref=${el} key=${sat?"s":"m"} role="img" aria-label=${day==null?"Map of the whole road trip":"Map of this day's drive"}></div>${day==null?html`<div class="mapseg"><button class=${sat?"":"on"} onClick=${()=>setSat(false)}>Map</button><button class=${sat?"on":""} onClick=${()=>setSat(true)}>Satellite</button></div>`:null}</div>`;
+  const [R,setR]=useState(null); useEffect(()=>{ let dead=false; loadRoutes().then(r=>{ if(!dead) setR(r||false); }); return ()=>{ dead=true; }; },[]);
+  if(R===false) return html`<${RouteMap} day=${day}/>`;
+  if(!R) return html`<div class="boot" style="padding:80px 0">Loading map…</div>`;
+  const keys=Object.keys(R.days), focus=day==null?null:keys[day]; if(day!=null&&!focus) return html`<${RouteMap} day=${day}/>`;
+  const pt=k=>{ const q=R.points[k]; return q?[rx(q[1]),ry(q[0])]:null; };
+  const line=d=>{ const L=R.days[d].line, st=Math.max(1,Math.floor(L.length/400)); const o=[]; for(let i=0;i<L.length;i+=st) o.push(rx(L[i][1]).toFixed(1)+","+ry(L[i][0]).toFixed(1)); const e=L[L.length-1]; o.push(rx(e[1]).toFixed(1)+","+ry(e[0]).toFixed(1)); return o.join(" "); };
+  const coast=RM_COAST.map(([a,b])=>[rx(b),ry(a)]); const sea="M-400 -400L"+coast.map(q=>q.join(" ")).join("L")+"L"+coast[coast.length-1][0]+" 900L-400 900Z";
+  let vb="0 0 "+RM.w+" "+RM.h.toFixed(0), k=1;
+  if(focus){ const L=R.days[focus].line, xs=L.map(q=>rx(q[1])), ys=L.map(q=>ry(q[0])); let w=Math.max(Math.max(...xs)-Math.min(...xs)+120,150), hh=Math.max(Math.max(...ys)-Math.min(...ys)+70,w*.6); w=Math.max(w,hh/.6); const cx=(Math.max(...xs)+Math.min(...xs))/2, cy=(Math.max(...ys)+Math.min(...ys))/2; vb=(cx-w/2).toFixed(1)+" "+(cy-hh/2).toFixed(1)+" "+w.toFixed(1)+" "+hh.toFixed(1); k=w/RM.w; }
+  const lab=(x,y,text,side,sz,bold)=>html`<text x=${x+(side==="l"?-9:9)*k} y=${y+4*k} text-anchor=${side==="l"?"end":"start"} font-size=${sz*k} font-weight=${bold?700:600} fill="var(--ink)" stroke="var(--map-land)" stroke-width=${3*k} paint-order="stroke" stroke-linejoin="round">${text}</text>`;
+  const focusStops=focus?[...new Set(R.days[focus].stops)]:[];
+  return html`<svg viewBox=${vb} role="img" aria-label=${focus?"Map of this day's drive":"Map of the road trip: Ernakulam, Alleppey, Varkala, Kovalam, Thekkady, Munnar, Fort Kochi"} style=${focus?{width:"100%",height:"auto",maxHeight:"260px",display:"block"}:{width:"100%",height:"auto",display:"block"}}>
+    <rect x="-400" y="-400" width="1300" height="1300" fill="var(--map-land)"/><path d=${sea} fill="var(--map-sea)"/>
+    ${focus?null:html`<text x="12" y=${RM.h*.5} fill="var(--map-ink)" font-size="11" opacity=".6" font-style="italic">Arabian Sea</text>`}
+    ${keys.map(d=>{ const lit=!focus||d===focus; const last=d===keys[keys.length-1]; return html`<polyline key=${d} points=${line(d)} fill="none" stroke=${last?"var(--map-back)":"var(--map-route)"} stroke-width=${(lit?3.4:2.4)*k} stroke-linecap="round" stroke-linejoin="round" opacity=${lit?1:.25} stroke-dasharray=${last?(1*k)+" "+(6*k):null}/>`; })}
+    ${focus?focusStops.map((st,i)=>{ const q=pt(st); if(!q) return null; const first=i===0||i===focusStops.length-1; const side=(q[0]>RM.w*.55)?"r":"l"; return html`<g key=${st+i}><circle cx=${q[0]} cy=${q[1]} r=${(first?6:4.5)*k} fill=${first?"var(--map-dot)":"var(--map-route)"} stroke="var(--surface)" stroke-width=${2*k}/>${lab(q[0],q[1],MAP_NAMES[st]||st,side,12,first)}</g>`; })
+      :RM_STOPS.map(([st,name,dates,side])=>{ const q=pt(st); if(!q) return null; return html`<g key=${st}><circle cx=${q[0]} cy=${q[1]} r=${dates?9:6} fill="var(--map-dot)" stroke="var(--surface)" stroke-width="2"/>${dates?html`<text x=${q[0]} y=${q[1]+3.5} text-anchor="middle" font-size="9" font-weight="700" fill="#fff">${dates.slice(0,2)}</text>`:null}${lab(q[0],q[1],name+(dates?" · "+dates:""),side,12,true)}</g>`; })}
+  </svg>`;
 }
 const DAYMAP=[{o:[0],s:["ekm","munnar"]},{o:[],s:["munnar"]},{o:[1],s:["munnar","tek"]},{o:[2],s:["tek","alp"]},{o:[3],s:["alp","var"]},{o:[4],s:["var","tvm","kov"]},{o:[],s:["kov","tvm"]},{b:true,s:["kov","ekm"]}];
 function RouteMap({day}){
