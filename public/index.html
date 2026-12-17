@@ -1381,9 +1381,8 @@ function JoinSheet({edit}){
 function Wallet(){
   const s=useStore(); const tab=s.walletTab||"tickets";
   return html`<div class="wrap stack">
-    <div class="page-head"><div class="eyebrow">Tickets and bookings</div><h1>Tickets</h1></div>
-    <${Seg} value=${tab} onChange=${t=>set({walletTab:t})} opts=${[["tickets","Tickets"],["bookings","To book"]]}/>
-    ${tab==="bookings"?html`<${Bookings}/>`:html`<${Tickets}/>`}
+    <div class="page-head"><div class="eyebrow">Trains and stays</div><h1>Tickets</h1></div>
+    <${Tickets}/>
   </div>`;
 }
 function Tickets(){
@@ -1392,7 +1391,7 @@ function Tickets(){
   return html`<div class="stack">
     ${passes.length?passes.map(b=>html`<${Pass} b=${b} key=${b._k}/>`):html`<div class="card small muted">No tickets yet.</div>`}
     ${stays.length?html`<div class="section-title"><h2>Stays</h2></div>${stays.map(b=>html`<button class="card press stack" style="gap:6px;text-align:left" key=${b._k} onClick=${()=>openSheet("booking",{id:b._k})}><div class="eyebrow" style="color:var(--accent)">${b.when||"Booked"}</div><h3 style="font-size:19px">${b.title}</h3><div class="small muted">${clip(b.detail,170)}</div>${b.ref?html`<div class="tiny faint">Booking ${b.ref}</div>`:null}${b.cancel?html`<div class="tiny faint">${b.cancel}</div>`:null}</button>`)}`:null}
-    <div class="footnote">Stay, houseboat and car confirmations go here once booked. Ticket details are as booked; check the live PNR status before you travel.</div>
+    <div class="footnote">Ticket details are as booked; check the live PNR status before you travel.</div>
   </div>`;
 }
 function Pass({b}){

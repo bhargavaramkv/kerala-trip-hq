@@ -12,6 +12,8 @@ const i1 = shim.indexOf("\n", i0);
 shim = shim.slice(0, i0) + '    try { base = Object.assign(base, window.__STATE__ || {}); } catch (e) {}' + shim.slice(i1);
 shim = rep(shim, "setInterval(loadBase, 60000);", "");
 shim = rep(shim, "unsent() {", "unsent() { return 0; }, unsent0() {");
+shim = rep(shim, "window.claude = {", "window.tripRT = {");
+html = html.split("window.claude").join("window.tripRT"); // never touch the platform's own window.claude
 html = rep(html, "routesP=fetch(\"data/routes.json\",{cache:\"no-store\"}).then(r=>r.ok?r.json():null).catch(()=>null)", "routesP=Promise.resolve(window.__ROUTES__||null)");
 const inl = f => "<script>" + safe(rd(f)) + "</script>";
 const data = "<script>window.__STATE__=" + safe(rd("data/state.json").trim()) + ";window.__ROUTES__=" + safe(rd("data/routes.json").trim()) + ";</script>";
