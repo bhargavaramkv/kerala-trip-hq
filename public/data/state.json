@@ -2222,49 +2222,19 @@
    ]
   },
   "stay-varkala": {
-   "title": "Varkala, 23–24 Dec (2 nights)",
-   "detail": "Two doubles or a family room near the cliff, 2 nights. 24 Dec is Christmas Eve: book the cliff dinner early",
-   "when": "Next week",
-   "status": "todo",
-   "amount": 0,
-   "priceType": "est",
-   "ref": "",
-   "contact": "",
-   "cancel": "",
+   "title": "Varkala Breeze Resort, 23–24 Dec (1 night)",
+   "detail": "Deluxe Family Room for four adults. Check-in after 13:00 on 23 Dec, check-out before 10:00 on 24 Dec. Near Kairali Junction, Mundayil Road, Varkala. Paid ₹2,571 by Sahith via MakeMyTrip.",
+   "when": "Done",
+   "status": "booked",
+   "amount": 2571,
+   "priceType": "verified",
+   "ref": "NH14068534886528",
+   "contact": "8197955500, 9606060737",
+   "cancel": "Non-refundable: 100% charge at any time.",
    "link": "",
-   "order": 7,
-   "updatedAt": 1794837241072,
-   "updatedBy": "ai",
-   "options": [
-    {
-     "name": "Magnolia Guesthouse",
-     "why": "Best rated with the most reviews; set back from the busiest cliff, still walkable",
-     "rating": "'Superb' on Booking.com (469 reviews)",
-     "price": "About €50 a night (average listing)",
-     "url": "https://www.booking.com/guest-house/city/in/varkkallai.en-gb.html"
-    },
-    {
-     "name": "New White House Kurakkanni (Mad About Coco)",
-     "why": "Right on the cliff, cozy and clean",
-     "rating": "8.4 on Booking.com (138 reviews)",
-     "price": "Check live rate",
-     "url": "https://www.booking.com/guest-house/city/in/varkkallai.en-gb.html"
-    },
-    {
-     "name": "Avanthi Homestay",
-     "why": "Cheapest of the three, cliff-top, friendly hosts (early 2025 reviews)",
-     "rating": "Booking.com reviews",
-     "price": "Check live rate",
-     "url": "https://www.booking.com/guest-house/city/in/varkkallai.en-gb.html"
-    },
-    {
-     "name": "Cliff Stories",
-     "why": "Right on Papanasam Beach; sea-facing",
-     "rating": "8.2 on Booking.com (220 reviews)",
-     "price": "Check live rate",
-     "url": "https://www.booking.com/resorts/city/in/varkkallai.html"
-    }
-   ]
+   "order": 6,
+   "updatedAt": 1797536348445,
+   "updatedBy": "ai"
   },
   "periyar": {
    "title": "Periyar Lake boat, about 07:30 on 27 Dec",
@@ -2341,42 +2311,19 @@
    }
   },
   "stay-kochi": {
-   "title": "Fort Kochi, 28 Dec (1 night)",
-   "detail": "Two rooms for four, 1 night, walkable to the Chinese nets and St Francis. Car returns at Ernakulam by 13:00 on 29 Dec",
-   "when": "This week",
-   "status": "todo",
+   "title": "V-host, Cochin, 28–29 Dec (1 night)",
+   "detail": "2 rooms for four adults: 1 budget single room and 1 king room. Check-in 12:00 on Mon 28 Dec, check-out 11:00 on Tue 29 Dec. Booked under Sahith. The property is listed as Cochin, so check its distance from Fort Kochi and the 13:00 car return at Ernakulam.",
+   "when": "Done",
+   "status": "booked",
    "amount": 0,
-   "priceType": "est",
-   "ref": "",
+   "priceType": "verified",
+   "ref": "NH15203540684960",
    "contact": "",
-   "cancel": "",
+   "cancel": "Free cancellation until 28 Dec 11:59.",
    "link": "",
    "order": 7,
-   "updatedAt": 1794837241072,
-   "updatedBy": "ai",
-   "options": [
-    {
-     "name": "Fort Abode",
-     "why": "Best value in Fort Kochi; service complaints in some reviews",
-     "rating": "8.7 on Kayak (506 reviews)",
-     "price": "Check live rate",
-     "url": "https://www.kayak.com/Kochi-Hotels-Fort-Abode.712526.ksp"
-    },
-    {
-     "name": "Fortkochi Beach Inn",
-     "why": "Quiet room near the seafront (January 2026 guest)",
-     "rating": "9.0 on Travelocity (62 reviews)",
-     "price": "Check live rate",
-     "url": "https://www.travelocity.com/Kochi-Hotels-Fortkochi-Beach-Inn.h18804752.Hotel-Reviews"
-    },
-    {
-     "name": "Forte Kochi",
-     "why": "Premium option",
-     "rating": "9.6 on Travelocity",
-     "price": "From about US$138 a night (listing snapshot)",
-     "url": "https://www.travelocity.com/Kochi-Hotels-Forte-Kochi.h23447211.Hotel-Information"
-    }
-   ]
+   "updatedAt": 1797536348445,
+   "updatedBy": "ai"
   },
   "stay-kovalam": {
    "title": "Kovalam, 25 Dec (1 night)",
@@ -2415,6 +2362,21 @@
      "url": "https://www.easemytrip.com/hotels/hotel-sumangali-388335/"
     }
    ]
+  },
+  "stay-varkala-2": {
+   "title": "Violin Homestay Cozy Coastal Retreat, 24–25 Dec (1 night)",
+   "detail": "Entire homestay in Varkala, 1 double bed, 1 mattress, 1 single bed, for four adults, all inclusive. Check-in after 12:00 on 24 Dec, check-out before 11:00 on 25 Dec. Host: Sanjidh. Primary guest: Darshan. Host confirmation was still awaited: message the host if it is not confirmed.",
+   "when": "Awaiting host",
+   "status": "todo",
+   "amount": 0,
+   "priceType": "est",
+   "ref": "",
+   "contact": "",
+   "cancel": "",
+   "link": "",
+   "order": 6.5,
+   "updatedAt": 1797536348445,
+   "updatedBy": "ai"
   }
  },
  "meta": {
@@ -2468,7 +2430,7 @@
    "at": 1794837241072
   }
  },
- "updated": 1794837241072,
+ "updated": 1797536348445,
  "inputLog": [
   {
    "at": 1794710979003,
