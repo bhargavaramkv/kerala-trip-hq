@@ -1179,7 +1179,7 @@
      "dd": "23",
      "title": "Backwaters to Varkala, cliff sunset",
      "base": "Varkala",
-     "stay": "Cliff-area guesthouse, two double rooms or a family room, 2 nights (23 and 24 Dec)",
+     "stay": "Varkala Breeze Resort, Deluxe Family Room for four (night of 23 Dec); check-in after 13:00",
      "travel": {
       "text": "Alleppey jetty → Kollam → Varkala on NH66 (Ithikkara and Oachira are known bottlenecks)",
       "km": "about 110 km",
@@ -1224,12 +1224,12 @@
        {
         "id": "n2-6",
         "t": "12:45",
-        "text": "Check in at Varkala"
+        "text": "Reach Varkala Breeze Resort (Kairali Junction). Check-in is after 13:00, so leave the bags and go for lunch"
        },
        {
         "id": "n2-7",
         "t": "13:30",
-        "text": "Lunch at a North Cliff café"
+        "text": "Lunch at a North Cliff café, then check in at Varkala Breeze Resort"
        },
        {
         "id": "n2-8",
@@ -1278,7 +1278,7 @@
      "dd": "24",
      "title": "Varkala day: Anjengo Fort, Black Beach and Kappil",
      "base": "Varkala",
-     "stay": "Same Varkala room (night 2 of 2)",
+     "stay": "Violin Homestay Cozy Coastal Retreat, Varkala (night of 24 Dec); check-in after 12:00. Host confirmation still awaited",
      "travel": {
       "text": "Varkala → Anjengo Fort → Varkala → Kappil → Varkala",
       "km": "about 40 km",
@@ -1296,6 +1296,11 @@
         "id": "n3-2",
         "t": "07:30",
         "text": "Breakfast at a cliff café"
+       },
+       {
+        "id": "n3-1b",
+        "t": "08:00",
+        "text": "Check out of Varkala Breeze Resort (before 10:00); keep the bags in the car"
        },
        {
         "id": "n3-3",
@@ -1330,6 +1335,11 @@
        }
       ],
       "afternoon": [
+       {
+        "id": "n3-7b",
+        "t": "12:30",
+        "text": "Check in at Violin Homestay (after 12:00); message the host, Sanjidh, if it is still unconfirmed"
+       },
        {
         "id": "n3-8",
         "t": "13:00",
@@ -1417,7 +1427,7 @@
        {
         "id": "n4-1",
         "t": "07:30",
-        "text": "Breakfast and checkout at Varkala"
+        "text": "Breakfast and checkout at Violin Homestay, Varkala (before 11:00)"
        },
        {
         "id": "n4-2",
@@ -1761,7 +1771,7 @@
      "dd": "28",
      "title": "Eravikulam at opening, then down to Kochi",
      "base": "Fort Kochi",
-     "stay": "Fort Kochi guesthouse or hotel, one night (28 Dec)",
+     "stay": "V-host, Cochin: 1 budget single room and 1 king room for four (night of 28 Dec); check-in from 12:00, check-out 11:00 on 29 Dec",
      "travel": {
       "text": "Munnar → Eravikulam (Rajamala gate) → Munnar → Fort Kochi via Adimali, Neriamangalam and Kothamangalam",
       "km": "about 150 km",
@@ -1814,7 +1824,7 @@
        {
         "id": "n7-7",
         "t": "14:30",
-        "text": "Check in at Fort Kochi"
+        "text": "Check in at V-host, Cochin (from 12:00); check how far it is from Fort Kochi"
        },
        {
         "id": "n7-8",
@@ -1881,7 +1891,7 @@
        {
         "id": "n8-1",
         "t": "07:30",
-        "text": "Breakfast; checkout by 08:00"
+        "text": "Breakfast; check out of V-host by 08:00 (latest 11:00)"
        },
        {
         "id": "n8-2",
@@ -1990,7 +2000,9 @@
     }
    ],
    "adjust": {},
-   "adjustNotes": [],
+   "adjustNotes": [
+    "Stays booked: Varkala Breeze Resort (23 Dec), Violin Homestay (24 Dec, host to confirm), V-host Cochin (28 Dec). No hotel on 22 Dec: that night is the houseboat. Still to book: 25 Kovalam, 26 Thekkady, 27 Munnar."
+   ],
    "basedOn": "v1"
   }
  },
@@ -2430,7 +2442,7 @@
    "at": 1794837241072
   }
  },
- "updated": 1797536348445,
+ "updated": 1797536426672,
  "inputLog": [
   {
    "at": 1794710979003,
